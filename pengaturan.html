@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pengaturan Aplikasi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1 class="header" data-translate-key="settingsTitle">Pengaturan Aplikasi</h1>
+            <a href="pengaturan.html?from=mata-kuliah.html" class="settings-icon">⚙️</a>
+            <div class="settings-section">
+                <h3 data-translate-key="generalSection">UMUM</h3>
+                <div class="settings-item">
+                    <label for="darkMode" data-translate-key="darkModeLabel">Mode Gelap</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkMode">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 data-translate-key="langSection">BAHASA</h3>
+                <div class="settings-item">
+                    <div class="lang-options">
+                        <div class="lang-btn" id="lang-id">Indonesia</div>
+                        <div class="lang-btn" id="lang-en">English</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3 data-translate-key="othersSection">LAIN-LAIN</h3>
+                <a href="rating.html" class="settings-item link">
+                    <span data-translate-key="rateAppLabel">⭐ Beri Rating Aplikasi</span>
+                </a>
+                <a href="bantuan.html" class="settings-item link">
+                    <span data-translate-key="helpCenterLabel">❓ Pusat Bantuan</span>
+                </a>
+                <a href="tentang.html" class="settings-item link">
+                    <span data-translate-key="aboutAppLabel">ℹ️ Tentang Aplikasi</span>
+                </a>
+            </div>
+
+            <a href="profil.html" class="back-link" data-translate-key="backLink">&larr; Kembali</a>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const darkModeToggle = document.getElementById('darkMode');
+        const btnIndonesian = document.getElementById('lang-id');
+        const btnEnglish = document.getElementById('lang-en');
+        const backLink = document.querySelector('.back-link');
+
+        // Logika untuk tombol kembali
+        const urlParams = new URLSearchParams(window.location.search);
+        const sourcePage = urlParams.get('from');
+        backLink.href = sourcePage ? sourcePage : 'profil.html';
+
+        // Atur kondisi awal tombol sesuai data tersimpan
+        darkModeToggle.checked = localStorage.getItem('darkMode') === 'true';
+        
+        const updateLangButtons = (lang) => {
+            if (lang === 'en') {
+                btnEnglish.classList.add('active');
+                btnIndonesian.classList.remove('active');
+            } else {
+                btnIndonesian.classList.add('active');
+                btnEnglish.classList.remove('active');
+            }
+        };
+        updateLangButtons(localStorage.getItem('language') || 'id');
+
+        // Event listener untuk mengubah Mode Gelap
+        darkModeToggle.addEventListener('change', () => {
+            const isChecked = darkModeToggle.checked;
+            localStorage.setItem('darkMode', isChecked);
+            setDarkMode(isChecked); // Memanggil fungsi global
+        });
+
+        // Event listener untuk mengubah Bahasa
+        btnIndonesian.addEventListener('click', () => {
+            localStorage.setItem('language', 'id');
+            setLanguage('id'); // Memanggil fungsi global
+            updateLangButtons('id');
+        });
+        
+        btnEnglish.addEventListener('click', () => {
+            localStorage.setItem('language', 'en');
+            setLanguage('en'); // Memanggil fungsi global
+            updateLangButtons('en');
+        });
+    });
+</script>
+</body>
+</html>

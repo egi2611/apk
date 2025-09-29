@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Mata Kuliah</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="page-header">
+                <h1 class="header" data-translate-key="coursesTitle">Mata Kuliah</h1>
+                <a href="pengaturan.html?from=mata-kuliah.html" class="settings-icon"><i class="fa-solid fa-gear"></i></a>
+            </div>
+            
+            <a href="detail-matkul.html?course=pemrograman_mobil" class="card-list-item" style="text-decoration:none; color:inherit;">
+                <h3>Desain Pemrograman Mobil</h3>
+                <p>Semester 3</p>
+            </a>
+            <a href="detail-matkul.html?course=desain_antarmuka" class="card-list-item" style="text-decoration:none; color:inherit;">
+                <h3>Desain Antarmuka</h3>
+                <p>Semester 3</p>
+            </a>
+        </div>
+       <nav class="bottom-nav">
+            <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i></a>
+            <a href="mata-kuliah.html" class="nav-item"><i class="fa-solid fa-book-open"></i></a>
+            <a href="kalender.html" class="nav-item active"><i class="fa-solid fa-calendar-days"></i></a>
+            <a href="nilai.html" class="nav-item"><i class="fa-solid fa-list-check"></i></a> 
+            <a href="pengumuman.html" class="nav-item has-badge"><span class="badge"></span><i class="fa-solid fa-bullhorn"></i></a>
+            <a href="profil.html" class="nav-item"><i class="fa-solid fa-user"></i></a>
+        </nav>
+    </div>
+    <div class="toast-notification" id="toast-notification"></div>
+    <script src="app.js"></script>
+</body>
+</html>

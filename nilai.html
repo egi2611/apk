@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Transkrip Nilai</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="page-header">
+                <h1 class="header" data-translate-key="gradesTitle">Transkrip Nilai</h1>
+                <a href="pengaturan.html?from=nilai.html" class="settings-icon">⚙️</a>
+            </div>
+
+            <div class="accordion">
+                <div class="semester-item">
+                    <button class="semester-header">
+                        <span data-translate-key="semester">Semester</span> 3
+                        <span class="semester-ip"><span data-translate-key="gpa">IP</span>: 3.90</span>
+                    </button>
+                    <div class="semester-content">
+                        <table class="grade-table">
+                            <thead>
+                                <tr>
+                                    <th data-translate-key="course">Mata Kuliah</th>
+                                    <th data-translate-key="credits">SKS</th>
+                                    <th data-translate-key="grade">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Desain Pemrograman Mobil</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                </tr>
+                                <tr>
+                                    <td>Desain Antarmuka</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                </tr>
+                                <tr>
+                                    <td>Basis Data</td>
+                                    <td>3</td>
+                                    <td>A-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="semester-item">
+                    <button class="semester-header">
+                        <span data-translate-key="semester">Semester</span> 2
+                        <span class="semester-ip"><span data-translate-key="gpa">IP</span>: 3.85</span>
+                    </button>
+                    <div class="semester-content">
+                         <table class="grade-table">
+                            <thead>
+                                <tr>
+                                    <th data-translate-key="course">Mata Kuliah</th>
+                                    <th data-translate-key="credits">SKS</th>
+                                    <th data-translate-key="grade">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Algoritma & Pemrograman</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                </tr>
+                                <tr>
+                                    <td>Kalkulus</td>
+                                    <td>3</td>
+                                    <td>A-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="semester-item">
+                    <button class="semester-header">
+                        <span data-translate-key="semester">Semester</span> 1
+                        <span class="semester-ip"><span data-translate-key="gpa">IP</span>: 3.80</span>
+                    </button>
+                    <div class="semester-content">
+                         <table class="grade-table">
+                            <thead>
+                                <tr>
+                                    <th data-translate-key="course">Mata Kuliah</th>
+                                    <th data-translate-key="credits">SKS</th>
+                                    <th data-translate-key="grade">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Pengantar Teknologi Informasi</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                </tr>
+                                <tr>
+                                    <td>Bahasa Inggris</td>
+                                    <td>2</td>
+                                    <td>A</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i></a>
+            <a href="mata-kuliah.html" class="nav-item"><i class="fa-solid fa-book-open"></i></a>
+            <a href="kalender.html" class="nav-item active"><i class="fa-solid fa-calendar-days"></i></a>
+            <a href="nilai.html" class="nav-item"><i class="fa-solid fa-list-check"></i></a> 
+            <a href="pengumuman.html" class="nav-item has-badge"><span class="badge"></span><i class="fa-solid fa-bullhorn"></i></a>
+            <a href="profil.html" class="nav-item"><i class="fa-solid fa-user"></i></a>
+        </nav>
+    </div>
+    <script src="app.js"></script>
+    <script>
+        // Script untuk fungsionalitas accordion
+        document.querySelectorAll('.semester-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                button.classList.toggle('active');
+
+                if (button.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    content.style.maxHeight = null;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

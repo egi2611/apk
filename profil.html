@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Pengguna</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="page-header">
+                <h1 class="header" data-translate-key="profileTitle">Profil Pengguna</h1>
+                <a href="pengaturan.html?from=profil.html" class="settings-icon">⚙️</a>
+            </div>
+
+            <div class="profile-header">
+                <div class="profile-picture-container" id="profilePictureContainer">
+                    <img id="profileImage" src="foto.png" alt="Foto Profil">
+                    <input type="file" id="fileInput" accept="image/*">
+                </div>
+
+                <div class="identity-section">
+                    <div class="identity-display" id="identityDisplay">
+                        <h2 id="displayName">Egi</h2>
+                        <p id="displayNim">NIM/NISN: 123456789</p>
+                        <p>Semester 3</p>
+                    </div>
+
+                    <div class="identity-edit hidden" id="identityEdit">
+                        <div class="input-group">
+                            <input type="text" id="inputName" placeholder="Nama Lengkap">
+                        </div>
+                         <div class="input-group">
+                            <input type="text" id="inputNim" placeholder="NIM/NISN">
+                        </div>
+                        <p>Semester 3</p>
+                    </div>
+                </div>
+
+                <div class="edit-controls">
+                    <button id="editButton" class="btn">Edit Identitas</button>
+                    <button id="saveButton" class="btn hidden">Simpan</button>
+                </div>
+            </div>
+            
+            <button id="logoutButton" class="btn" style="background-color: #dc3545; margin-top: 15px;" data-translate-key="profileLogoutBtn">Logout</button>
+        </div>
+
+       <nav class="bottom-nav">
+            <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i></a>
+            <a href="mata-kuliah.html" class="nav-item"><i class="fa-solid fa-book-open"></i></a>
+            <a href="kalender.html" class="nav-item active"><i class="fa-solid fa-calendar-days"></i></a>
+            <a href="nilai.html" class="nav-item"><i class="fa-solid fa-list-check"></i></a> 
+            <a href="pengumuman.html" class="nav-item has-badge"><span class="badge"></span><i class="fa-solid fa-bullhorn"></i></a>
+            <a href="profil.html" class="nav-item"><i class="fa-solid fa-user"></i></a>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- ELEMEN-ELEMEN PENTING ---
+            const profilePictureContainer = document.getElementById('profilePictureContainer');
+            const fileInput = document.getElementById('fileInput');
+            const profileImage = document.getElementById('profileImage');
+            
+            const identityDisplay = document.getElementById('identityDisplay');
+            const identityEdit = document.getElementById('identityEdit');
+            
+            const displayName = document.getElementById('displayName');
+            const displayNim = document.getElementById('displayNim');
+            
+            const inputName = document.getElementById('inputName');
+            const inputNim = document.getElementById('inputNim');
+
+            const editButton = document.getElementById('editButton');
+            const saveButton = document.getElementById('saveButton');
+            const logoutButton = document.getElementById('logoutButton');
+
+            // --- FUNGSI UNTUK MEMUAT DATA PROFIL DARI LOCALSTORAGE ---
+            const loadProfileData = () => {
+                const savedImage = localStorage.getItem('profileImage');
+                const savedName = localStorage.getItem('profileName') || 'Egi';
+                const savedNim = localStorage.getItem('profileNim') || '123456789';
+
+                if (savedImage) {
+                    profileImage.src = savedImage;
+                }
+                displayName.textContent = savedName;
+                displayNim.textContent = `NIM/NISN: ${savedNim}`;
+
+                inputName.value = savedName;
+                inputNim.value = savedNim;
+            };
+
+            // Panggil fungsi saat halaman dimuat
+            loadProfileData();
+
+            // --- FUNGSI UNTUK MENGGANTI FOTO PROFIL ---
+            profilePictureContainer.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const imageDataUrl = e.target.result;
+                        profileImage.src = imageDataUrl;
+                        localStorage.setItem('profileImage', imageDataUrl);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // --- FUNGSI UNTUK EDIT & SIMPAN IDENTITAS ---
+            const toggleEditMode = (isEditing) => {
+                identityDisplay.classList.toggle('hidden', isEditing);
+                identityEdit.classList.toggle('hidden', !isEditing);
+                editButton.classList.toggle('hidden', isEditing);
+                saveButton.classList.toggle('hidden', !isEditing);
+            };
+
+            editButton.addEventListener('click', () => {
+                toggleEditMode(true);
+            });
+
+            saveButton.addEventListener('click', () => {
+                const newName = inputName.value;
+                const newNim = inputNim.value;
+
+                localStorage.setItem('profileName', newName);
+                localStorage.setItem('profileNim', newNim);
+
+                displayName.textContent = newName;
+                displayNim.textContent = `NIM/NISN: ${newNim}`;
+
+                toggleEditMode(false);
+            });
+            
+            // --- SKRIP LOGOUT (LANGSUNG, TANPA KONFIRMASI) ---
+            logoutButton.addEventListener('click', function() {
+                // Hapus semua data yang disimpan di browser
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('darkMode');
+                localStorage.removeItem('language');
+                localStorage.removeItem('profileImage');
+                localStorage.removeItem('profileName');
+                localStorage.removeItem('profileNim');
+                
+                // Langsung arahkan pengguna kembali ke halaman login
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>

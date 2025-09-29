@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="page-header">
+                <div class="header" data-translate-key="homeGreeting">Hi, Egi! 👋</div>
+                <a href="pengaturan.html?from=home.html" class="settings-icon"><i class="fa-solid fa-gear"></i></a>
+            </div>
+            
+            <div class="card" style="padding: 0; overflow: hidden; position: relative;">
+                </div>
+            
+            <div class="dashboard-grid">
+                <div class="summary-card">
+                    <h4 data-translate-key="upcomingAssignments">Tugas Mendatang</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-paperclip"></i> Makalah Basis Data</li>
+                        <li><i class="fa-solid fa-paperclip"></i> Prototype Desain UI</li>
+                    </ul>
+                </div>
+                 <div class="summary-card">
+                    <h4 data-translate-key="currentGPA">IPK Saat Ini</h4>
+                    <p>3.87</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" data-translate-key="homeScheduleTitle">Jadwal Kuliah Hari Ini</div>
+                <div class="card-content">
+                    <p><strong><i class="fa-solid fa-chalkboard-user"></i> DD 30-10-30 OPA</strong></p>
+                    <p>🕒 07.30 - 09.30</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i></a>
+            <a href="mata-kuliah.html" class="nav-item"><i class="fa-solid fa-book-open"></i></a>
+            <a href="kalender.html" class="nav-item active"><i class="fa-solid fa-calendar-days"></i></a>
+            <a href="nilai.html" class="nav-item"><i class="fa-solid fa-list-check"></i></a> 
+            <a href="pengumuman.html" class="nav-item has-badge"><span class="badge"></span><i class="fa-solid fa-bullhorn"></i></a>
+            <a href="profil.html" class="nav-item"><i class="fa-solid fa-user"></i></a>
+        </nav>
+    </div>
+    <div class="toast-notification" id="toast-notification"></div>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script> /* Skrip Swiper tetap sama */ </script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk dengan Akun Sosial</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body class="social-login-page-body">
+
+    <div class="social-login-card">
+        <div id="provider-logo-container">
+            </div>
+        <h1 id="provider-title">Masuk dengan Akun Anda</h1>
+        <p id="provider-subtitle">untuk melanjutkan ke Aplikasi Mahasiswa</p>
+
+        <form id="socialLoginForm">
+            <div class="input-group">
+                <input type="email" placeholder="Email atau nomor telepon" required>
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn" id="social-submit-btn">Berikutnya</button>
+        </form>
+        <a href="index.html" class="back-link" style="margin-top: 20px;">Kembali ke Pilihan Login</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const provider = urlParams.get('provider'); // Mendapatkan nama provider dari URL
+
+            const logoContainer = document.getElementById('provider-logo-container');
+            const titleElement = document.getElementById('provider-title');
+            const submitButton = document.getElementById('social-submit-btn');
+            const socialLoginForm = document.getElementById('socialLoginForm');
+
+            const providerData = {
+                Google: {
+                    logo: `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google</title><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.3 1.84-4.32 1.84-3.6 0-6.5-2.95-6.5-6.5s2.9-6.5 6.5-6.5c1.95 0 3.35.73 4.13 1.45l2.43-2.38C18.13 2.52 15.48 1.5 12.48 1.5c-5.48 0-9.92 4.45-9.92 9.92s4.44 9.92 9.92 9.92c5.28 0 9.6-3.37 9.6-9.72 0-.83-.07-1.35-.15-1.84z"/></svg>`,
+                    title: `Masuk dengan Google`,
+                    color: '#4285F4'
+                },
+                Facebook: {
+                    logo: `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path d="M22.676 0H1.324C.593 0 0 .593 0 1.324v21.352C0 23.407.593 24 1.324 24h11.494v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.324V1.324C24 .593 23.407 0 22.676 0"/></svg>`,
+                    title: `Masuk dengan Facebook`,
+                    color: '#1877F2'
+                },
+                Apple: {
+                    logo: `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Apple</title><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-1.26 2.223-.538 5.36 1.033 7.625.764 1.068 1.63 2.313 2.813 2.28.995-.027 1.328-.654 2.532-.654 1.203 0 1.505.654 2.532.654.995.027 1.792-1.04 2.5-2.067.826-1.233 1.233-2.52 1.26-2.547-.027-.014-4.722-1.898-4.748-5.83.013-3.313 3.61-4.722 3.78-4.83-.312-.013-1.428-.485-2.585-.485zm4.238-4.323c-.027 0-.054.013-.08.013a4.42 4.42 0 00-3.413 1.832c-.71.94-.97 2.153-1.207 2.126-.264-.04-.455-1.142-1.1-2.027A4.643 4.643 0 007.86.81c-1.428 0-2.828.854-3.694 2.154-1.63 2.45-1.025 6.41.854 8.928.88 1.205 1.935 2.662 3.387 2.635 1.168-.027 1.71-.995 3.333-.995 1.622 0 2.11.995 3.333.995 1.48 0 2.442-1.314 3.32-2.547 1.127-1.573 1.622-3.61 1.622-3.623a.13.13 0 00-.237-.093c-.014.013-.42.498-1.288 1.414-.683.723-1.274 1.34-2.22 1.314-.946-.027-1.428-.736-2.716-.736-1.288 0-1.82.736-2.73.736-.88 0-1.543-.736-2.02-1.455-2.14-3.15-.79-6.817.653-8.31a3.02 3.02 0 012.3-1.22c.16 0 .307.013.455.027.053.014.106.014.16.014.537 0 1.367-.292 2.06-.292.695 0 1.288.292 1.907.292.107 0 .213 0 .32-.014z"/></svg>`,
+                    title: `Masuk dengan Apple`,
+                    color: '#000000'
+                }
+            };
+            
+            // Perbarui UI berdasarkan provider
+            if (provider && providerData[provider]) {
+                const data = providerData[provider];
+                logoContainer.innerHTML = data.logo;
+                titleElement.textContent = data.title;
+                if (provider !== 'Apple') { // Apple tidak perlu diubah warnanya
+                    submitButton.style.backgroundColor = data.color;
+                }
+            }
+
+            // Aksi saat form disubmit
+            socialLoginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Simulasikan login berhasil
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'home.html'; // Langsung arahkan ke home
+            });
+
+        });
+    </script>
+</body>
+</html>
